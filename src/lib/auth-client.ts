@@ -4,7 +4,7 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 import type { auth } from "@/lib/auth";
 
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_APP_URL || "http://localhost:3000",
+  baseURL: process.env.NEXT_APP_URL,
 
   plugins: [
     inferAdditionalFields<typeof auth>(),
