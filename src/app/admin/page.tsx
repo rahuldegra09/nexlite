@@ -1,9 +1,10 @@
 
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 
-export default async function AdminPage() {
+async function AdminRedirect(): Promise<React.ReactNode> {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -13,4 +14,20 @@ export default async function AdminPage() {
   }
 
   redirect("/admin/login");
+}
+
+export default function AdminPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <p className="text-sm text-slate-500">
+            Checking authentication...
+          </p>
+        </div>
+      }
+    >
+      <AdminRedirect />
+    </Suspense>
+  );
 }

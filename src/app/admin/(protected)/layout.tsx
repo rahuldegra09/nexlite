@@ -24,15 +24,16 @@ async function ProtectedAdminContent({
   }
 
   const allowedRoles = ["OWNER", "ADMIN", "STAFF"];
+  const userRole = session.user.role;
 
-  if (!allowedRoles.includes(session.user.role)) {
+  if (!userRole || !allowedRoles.includes(userRole)) {
     redirect("/admin/login");
   }
 
   return (
     <AdminShell
       userName={session.user.name || "Administrator"}
-      userRole={session.user.role || "STAFF"}
+      userRole={userRole}
     >
       {children}
     </AdminShell>

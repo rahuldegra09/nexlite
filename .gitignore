@@ -55,4 +55,4 @@ next-env.d.ts
 # Build files
 .next/
 node_modules/
-dist/
+dist/nexan-backup.sql

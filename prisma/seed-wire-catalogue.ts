@@ -54,7 +54,7 @@ async function main() {
           await tx.wireSize.createMany({
             data: config.sizes.map((size, sizeIndex) => ({
               configurationId: configuration.id,
-              sizeMm2: size,
+              sizeMm: size,
               sortOrder: sizeIndex + 1,
             })),
           });
