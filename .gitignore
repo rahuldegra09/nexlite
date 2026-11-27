@@ -56,3 +56,4 @@ next-env.d.ts
 .next/
 node_modules/
 dist/nexan-backup.sql
+/src/generated/prismanexan-backup.sql
